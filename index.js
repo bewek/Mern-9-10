@@ -1,25 +1,26 @@
-// const crypto = require("crypto");
-// const http = require("http");
+const express = require("express");
 
-// const { add, sub } = require("./math");
-const math = require("./math");
-// const { addFn, subFn } = require("./math");
-// const { add, sub } = require("./math");
+const app = express();
 
-// console.log("Add: " + add(10, 12));
-// console.log(math(10, 5));
+app.use(express.json()); // middleware
 
-// console.log(math.add(10, 12));
-// console.log(math.sub(5, 2));
+app.get("/", (req, res) => {
+  res.send("hello world");
+});
 
-// console.log(add(5, 5));
-// console.log(sub(10, 3));
+app.get("/about", (req, res) => {
+  res.send("About page");
+});
 
-console.log(math.addFn(5, 5));
-// console.log(addFn(5, 5));
-// console.log(subFn(20, 3));
+app.get("/contact", (req, res) => {
+  res.json("Contact Page");
+});
 
-// console.log(math.add(5, 5));
-// console.log(math.sub(10, 2));
-// console.log(add(5, 5));
-// console.log(sub(10, 4));
+app.post("/create_user", (req, res) => {
+  console.log("body", req.body);
+  res.json(req.body);
+});
+
+app.listen(3000, () => {
+  console.log("Server started listening on port: 3000");
+});
