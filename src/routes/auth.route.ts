@@ -1,5 +1,5 @@
-import { Router, Request, Response } from "express";
-import { loginHandler, registerHandler } from "../controllers/auth.controller";
+import { Router } from "express";
+import { loginHandler, registerHandler } from "@controllers/auth.controller";
 
 const router = Router();
 

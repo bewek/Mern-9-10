@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { type Request, type Response } from "express";
 
 export const loginHandler = (req: Request, res: Response) => {
   const body = req.body;
