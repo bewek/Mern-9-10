@@ -1,6 +1,8 @@
 import { ConflictError } from "@/errors/conflict.error";
 import { NotFound } from "@/errors/notFound.error";
 import { User } from "@/interfaces/user.interface";
+import { hashText, verifyHash } from "@/utils/bcrypt.util";
+import { decrypt, encrypt, key } from "@/utils/encryption.util";
 import { RegiterType } from "@/validations/auth.validation";
 import { type Request, type Response } from "express";
 
@@ -15,7 +17,14 @@ const users: Array<User> = [];
 //   }
 // ]
 
-export const loginHandler = (req: Request, res: Response) => {
+export const loginHandler = async (req: Request, res: Response) => {
+  const text = "Hello";
+  const encryptedText = encrypt(text);
+  const decryptedText = decrypt(encryptedText);
+
+  const hashedText = await hashText(text);
+  const isMatch = await verifyHash("hello", hashedText);
+  return res.json({ encryptedText, decryptedText, hashedText, isMatch });
   throw new NotFound();
   const body = req.body;
   console.log(body);
